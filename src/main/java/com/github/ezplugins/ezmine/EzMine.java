@@ -11,6 +11,7 @@ import com.github.ezplugins.ezmine.integration.VaultIntegration;
 import com.github.ezplugins.ezmine.integration.WorldGuardIntegration;
 import com.github.ezplugins.ezmine.listener.CustomToolListener;
 import com.github.ezplugins.ezmine.listener.CustomToolShopListener;
+import com.github.ezplugins.ezmine.listener.PlacedBlockTracker;
 import com.github.ezplugins.ezmine.listener.RankedMiningListener;
 import com.github.ezplugins.ezmine.shop.CustomToolShop;
 import com.github.ezplugins.ezmine.tool.CustomToolManager;
@@ -97,11 +98,13 @@ public final class EzMine extends JavaPlugin {
         } else {
             this.getLogger().info("Custom tools are disabled.");
         }
+        PlacedBlockTracker placedBlocks = new PlacedBlockTracker(this);
+        this.getServer().getPluginManager().registerEvents(placedBlocks, this);
         this.getServer().getPluginManager().registerEvents(
             new RankedMiningListener(
                 this.mineConfiguration, this.ezSkillsIntegration,
                 this.mcMMOIntegration, this.worldGuardIntegration,
-                this.luckyPermsIntegration, this.customToolManager),
+                this.luckyPermsIntegration, this.customToolManager, placedBlocks),
             this);
 
         this.getLogger().info("EzMine enabled. Active ranks: "

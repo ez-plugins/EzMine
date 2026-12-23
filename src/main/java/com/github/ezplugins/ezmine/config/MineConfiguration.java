@@ -101,6 +101,10 @@ public class MineConfiguration {
         return this.worldSettings.isWorldEnabled(worldName);
     }
 
+    public boolean usesRegionProfiles() {
+        return this.worldSettings.hasRegionProfiles();
+    }
+
     public String resolveProfileName(String worldName, Collection<String> regionNames) {
         String profileName = this.worldSettings.resolveProfile(worldName, regionNames);
         if (profileName == null) {
@@ -174,9 +178,16 @@ public class MineConfiguration {
             return null;
         }
 
+        RankSettings fallback = null;
         for (String name : profile.rankOrder) {
             RankSettings rank = profile.rankSettings.get(name);
             if (rank == null) {
+                continue;
+            }
+            if (rank.isUnrestricted()) {
+                if (fallback == null) {
+                    fallback = rank;
+                }
                 continue;
             }
             if ((rank.permission() == null || rank.permission().trim().isEmpty()
@@ -190,7 +201,8 @@ public class MineConfiguration {
             }
         }
 
-        return profile.rankSettings.get(profile.rankOrder.get(0));
+        // Null means no bonuses: never hand an unearned rank to a player who qualifies for none.
+        return fallback;
     }
 
     private Set<Material> parseTrackedMaterials(FileConfiguration configuration) {
@@ -518,6 +530,12 @@ public class MineConfiguration {
             this.autoSmelt = autoSmelt;
             this.fortuneEnabled = fortuneEnabled;
             this.experienceMultiplier = experienceMultiplier;
+        }
+
+        /** The same settings without any multiplier above 1, for blocks a player placed. */
+        public AppliedSettings withoutBonus() {
+            return new AppliedSettings(Math.min(1.0D, this.dropMultiplier), this.autoSmelt,
+                this.fortuneEnabled, Math.min(1.0D, this.experienceMultiplier));
         }
 
         public double dropMultiplier() {

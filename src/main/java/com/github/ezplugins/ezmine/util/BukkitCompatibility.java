@@ -1,15 +1,9 @@
 package com.github.ezplugins.ezmine.util;
 
 import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.inventory.ItemStack;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Collection;
-import java.util.Collections;
 
 public final class BukkitCompatibility {
 
@@ -53,75 +47,5 @@ public final class BukkitCompatibility {
         }
 
         return Material.getMaterial(name);
-    }
-
-    public static ItemStack getHeldItem(Player player) {
-        if (player == null) {
-            return null;
-        }
-
-        Object inventory = player.getInventory();
-        try {
-            Method mainHand = inventory.getClass().getMethod("getItemInMainHand");
-            return (ItemStack) mainHand.invoke(inventory);
-        } catch (NoSuchMethodException ignored) {
-            // Legacy fallback below.
-        } catch (IllegalAccessException | InvocationTargetException ignored) {
-            return null;
-        }
-
-        try {
-            Method legacyHand = player.getClass().getMethod("getItemInHand");
-            return (ItemStack) legacyHand.invoke(player);
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException ignored) {
-            return null;
-        }
-    }
-
-    @SuppressWarnings("unchecked")
-    public static Collection<ItemStack> getDrops(Block block, ItemStack tool, Player player) {
-        if (block == null) {
-            return Collections.emptyList();
-        }
-
-        if (tool == null) {
-            return block.getDrops();
-        }
-
-        try {
-            Method dropsWithPlayer = block.getClass().getMethod("getDrops", ItemStack.class, Player.class);
-            return (Collection<ItemStack>) dropsWithPlayer.invoke(block, tool, player);
-        } catch (NoSuchMethodException ignored) {
-            // Continue to next signature.
-        } catch (IllegalAccessException | InvocationTargetException ignored) {
-            return block.getDrops();
-        }
-
-        try {
-            Method dropsWithTool = block.getClass().getMethod("getDrops", ItemStack.class);
-            return (Collection<ItemStack>) dropsWithTool.invoke(block, tool);
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException ignored) {
-            return block.getDrops();
-        }
-    }
-
-    public static boolean setDropItems(BlockBreakEvent event, boolean dropItems) {
-        if (event == null) {
-            return false;
-        }
-
-        try {
-            Method setDropItems = event.getClass().getMethod("setDropItems", boolean.class);
-            setDropItems.invoke(event, dropItems);
-            return true;
-        } catch (NoSuchMethodException ignored) {
-            return false;
-        } catch (IllegalAccessException | InvocationTargetException ignored) {
-            return false;
-        }
-    }
-
-    public static boolean isSpectator(org.bukkit.GameMode gameMode) {
-        return gameMode != null && "SPECTATOR".equals(gameMode.name());
     }
 }

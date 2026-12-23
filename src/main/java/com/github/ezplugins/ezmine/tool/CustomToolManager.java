@@ -1,72 +1,80 @@
 package com.github.ezplugins.ezmine.tool;
 
-import com.github.ezplugins.ezmine.config.CustomToolDefinition;
-
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Per-player custom tool state. Which actions a tool has always comes from the item being held;
+ * this class only remembers what the player toggled.
+ */
 public class CustomToolManager {
 
-    private final Map<UUID, Set<String>> activeActions = new ConcurrentHashMap<>();
+    private final Set<UUID> disabled = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> vertical = ConcurrentHashMap.newKeySet();
 
-    public void setActiveActions(UUID playerId, Collection<String> actions) {
-        if (playerId == null) {
-            return;
-        }
-        if (actions == null || actions.isEmpty()) {
-            this.activeActions.remove(playerId);
-            return;
-        }
-        Set<String> lowered = new HashSet<>();
-        for (String action : actions) {
-            if (action != null) {
-                lowered.add(action.toLowerCase(Locale.ROOT));
-            }
-        }
-        if (lowered.isEmpty()) {
-            this.activeActions.remove(playerId);
-        } else {
-            this.activeActions.put(playerId, Collections.unmodifiableSet(new HashSet<>(lowered)));
-        }
-    }
+    private final Map<UUID, Long> lastOreSearch = new ConcurrentHashMap<>();
 
-    public void setActiveTool(UUID playerId, CustomToolDefinition definition) {
-        if (definition == null) {
-            this.activeActions.remove(playerId);
-        } else {
-            this.setActiveActions(playerId, definition.getActions());
-        }
-    }
-
-    public Set<String> getActiveActions(UUID playerId) {
-        Set<String> actions = this.activeActions.get(playerId);
-        if (actions == null) {
-            return Collections.emptySet();
-        }
-        return actions;
-    }
-
-    public boolean hasAction(UUID playerId, String action) {
-        if (playerId == null || action == null) {
+    /** True when the player's ore searcher is off cooldown; starts a new cooldown when it is. */
+    public boolean tryOreSearch(UUID playerId, long cooldownMillis) {
+        long now = System.nanoTime() / 1_000_000L;
+        Long last = this.lastOreSearch.get(playerId);
+        if (last != null && now - last < cooldownMillis) {
             return false;
         }
-        Set<String> actions = this.activeActions.get(playerId);
-        return actions != null && actions.contains(action.toLowerCase(Locale.ROOT));
+        this.lastOreSearch.put(playerId, now);
+        return true;
+    }
+
+    /**
+     * Toggles the abilities of the player's tool.
+     *
+     * @return true when the abilities are now enabled
+     */
+    public boolean toggle(UUID playerId) {
+        if (this.disabled.remove(playerId)) {
+            return true;
+        }
+        this.disabled.add(playerId);
+        return false;
+    }
+
+    public boolean isEnabled(UUID playerId) {
+        return !this.disabled.contains(playerId);
+    }
+
+    /**
+     * Switches the 3x3 mining direction.
+     *
+     * @return true when the direction is now vertical
+     */
+    public boolean toggleVertical(UUID playerId) {
+        if (this.vertical.remove(playerId)) {
+            return false;
+        }
+        this.vertical.add(playerId);
+        return true;
+    }
+
+    public boolean isVertical(UUID playerId) {
+        return this.vertical.contains(playerId);
+    }
+
+    /** Re-enables abilities, used when the player switches to another item. */
+    public void resetToggle(UUID playerId) {
+        this.disabled.remove(playerId);
     }
 
     public void clear(UUID playerId) {
-        if (playerId != null) {
-            this.activeActions.remove(playerId);
-        }
+        this.disabled.remove(playerId);
+        this.vertical.remove(playerId);
+        this.lastOreSearch.remove(playerId);
     }
 
     public void clearAll() {
-        this.activeActions.clear();
+        this.disabled.clear();
+        this.vertical.clear();
+        this.lastOreSearch.clear();
     }
 }

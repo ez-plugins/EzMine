@@ -230,7 +230,8 @@ public class McMMOIntegration {
         return 0;
     }
 
-    public void awardExperience(Player player, String worldName, Material material, double rankExperienceMultiplier) {
+    public void awardExperience(Player player, String worldName, Material material,
+                                double rankExperienceMultiplier, int blocks) {
         if (!this.experienceEnabled || player == null) {
             return;
         }
@@ -240,7 +241,7 @@ public class McMMOIntegration {
             return;
         }
 
-        double amount = this.applyRankMultiplier ? base * rankExperienceMultiplier : base;
+        double amount = (this.applyRankMultiplier ? base * rankExperienceMultiplier : base) * blocks;
         if (amount <= 0.0D) {
             return;
         }

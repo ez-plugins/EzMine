@@ -1,6 +1,6 @@
 ezskills:
   # Enable EzSkills driven progression for EzMine.
-  enabled: true
+  enabled: auto
   # The EzSkills skill that controls rank unlocks and experience rewards.
   skill: MINING
   per-world:

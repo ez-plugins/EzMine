@@ -102,6 +102,14 @@ public class RankSettings {
         return new RankSettings("default", "", 0, 1.0D, false, true, 1.0D, Collections.emptyMap(), "", "");
     }
 
+    /** True when every player qualifies for this rank. */
+    public boolean isUnrestricted() {
+        return (this.permission == null || this.permission.trim().isEmpty())
+            && this.minimumSkillLevel == 0
+            && this.luckPermsGroup == null
+            && this.luckPermsPermission == null;
+    }
+
     public boolean meetsSkillRequirement(int playerLevel, boolean enforceSkillRequirement) {
         if (!enforceSkillRequirement) {
             return true;

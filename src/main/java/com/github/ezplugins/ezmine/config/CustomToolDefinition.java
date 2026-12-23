@@ -65,6 +65,10 @@ public class CustomToolDefinition {
         return Collections.unmodifiableSet(this.actions);
     }
 
+    public boolean hasAction(String action) {
+        return this.actions.stream().anyMatch(a -> a.equalsIgnoreCase(action));
+    }
+
     public boolean isShopVisible() {
         return this.shopVisible;
     }
@@ -88,6 +92,11 @@ public class CustomToolDefinition {
 
         if (this.displayName == null && this.lore.isEmpty()) {
             return true;
+        }
+
+        // Plain items are the common case on every block break; do not build an ItemMeta for them.
+        if (!itemStack.hasItemMeta()) {
+            return false;
         }
 
         ItemMeta meta = itemStack.getItemMeta();
@@ -180,5 +189,4 @@ public class CustomToolDefinition {
         return result;
     }
 
-    // ...existing code...
 }

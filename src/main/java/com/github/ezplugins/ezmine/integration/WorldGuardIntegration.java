@@ -67,7 +67,7 @@ public class WorldGuardIntegration {
         }
 
         if (!this.pluginPresent) {
-            this.plugin.getLogger().warning("WorldGuard integration enabled but WorldGuard plugin is missing.");
+            this.plugin.getLogger().info("WorldGuard not found, region support is inactive.");
             return;
         }
 
@@ -118,6 +118,11 @@ public class WorldGuardIntegration {
 
     public boolean isMiningAllowed(Location location) {
         if (!this.enabled || location == null || location.getWorld() == null) {
+            return true;
+        }
+        // Nothing configured to restrict: skip the region query, which runs for every mined block.
+        if (!this.requireRegion && this.allowedGlobalRegions.isEmpty() && this.blockedGlobalRegions.isEmpty()
+                && this.allowedWorldRegions.isEmpty() && this.blockedWorldRegions.isEmpty()) {
             return true;
         }
 
