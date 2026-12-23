@@ -23,7 +23,7 @@ Every block you mine shows short hints pointing at ores nearby.
 [IMG]https://raw.githubusercontent.com/ez-plugins/EzMine/main/docs/topics/media/ore-searcher.gif[/IMG]
 
 [B][SIZE=5]Pickaxe shop[/SIZE][/B]
-Players open [ICODE]/pickaxe[/ICODE] and to see what every tool does and claim it for free or buy it through Vault. Paid tools ask for confirmation, and prices a player cannot afford show in red.
+Players open [ICODE]/pickaxe[/ICODE] to see what every tool does and claim it for free or buy it through Vault. Paid tools ask for confirmation, and prices a player cannot afford show in red.
 [IMG]https://raw.githubusercontent.com/ez-plugins/EzMine/main/docs/topics/media/pickaxe-shop.gif[/IMG]
 
 [B][SIZE=5]And more[/SIZE][/B]
