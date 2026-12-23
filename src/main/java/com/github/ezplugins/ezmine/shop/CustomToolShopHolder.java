@@ -3,17 +3,21 @@ package com.github.ezplugins.ezmine.shop;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
+/** Marks an inventory as a shop screen and remembers what each of its buttons does. */
 public class CustomToolShopHolder implements InventoryHolder {
 
-    private final Map<Integer, String> toolSlots;
-    private Inventory inventory;
+    /** What a button does. */
+    enum Kind { TOOL, CONFIRM, BACK, CLOSE }
 
-    public CustomToolShopHolder(Map<Integer, String> toolSlots) {
-        this.toolSlots = toolSlots;
+    /** A clickable slot, with the tool and price it was showing when the screen was built. */
+    record Button(Kind kind, String toolId, double price) {
     }
+
+    private final Map<Integer, Button> buttons = new HashMap<>();
+    private Inventory inventory;
 
     void setInventory(Inventory inventory) {
         this.inventory = inventory;
@@ -24,7 +28,15 @@ public class CustomToolShopHolder implements InventoryHolder {
         return this.inventory;
     }
 
-    public Map<Integer, String> getToolSlots() {
-        return Collections.unmodifiableMap(this.toolSlots);
+    void addButton(int slot, Button button) {
+        this.buttons.put(slot, button);
+    }
+
+    Button button(int slot) {
+        return this.buttons.get(slot);
+    }
+
+    boolean hasTools() {
+        return this.buttons.values().stream().anyMatch(button -> button.kind() == Kind.TOOL);
     }
 }

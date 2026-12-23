@@ -7,8 +7,10 @@ import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -38,6 +40,8 @@ public class OreSearcherSettings {
         "ANCIENT_DEBRIS"
     );
 
+    private static final int MAX_RANGE = 16;
+
     private final boolean enabled;
     private final int range;
     private final int maxResults;
@@ -45,6 +49,8 @@ public class OreSearcherSettings {
     private final int particleCount;
     private final double particleDistance;
     private final Set<Material> targetMaterials;
+    private final long cooldownMillis;
+    private final List<int[]> searchOffsets;
 
     private OreSearcherSettings(boolean enabled,
                                 int range,
@@ -52,7 +58,8 @@ public class OreSearcherSettings {
                                 Particle particle,
                                 int particleCount,
                                 double particleDistance,
-                                Set<Material> targetMaterials) {
+                                Set<Material> targetMaterials,
+                                long cooldownMillis) {
         this.enabled = enabled;
         this.range = range;
         this.maxResults = maxResults;
@@ -62,6 +69,23 @@ public class OreSearcherSettings {
         this.targetMaterials = targetMaterials == null
             ? Collections.emptySet()
             : Collections.unmodifiableSet(new HashSet<>(targetMaterials));
+        this.cooldownMillis = cooldownMillis;
+        this.searchOffsets = nearestFirst(range);
+    }
+
+    private static List<int[]> nearestFirst(int range) {
+        List<int[]> offsets = new ArrayList<>();
+        for (int dx = -range; dx <= range; dx++) {
+            for (int dy = -range; dy <= range; dy++) {
+                for (int dz = -range; dz <= range; dz++) {
+                    if (dx != 0 || dy != 0 || dz != 0) {
+                        offsets.add(new int[] {dx, dy, dz});
+                    }
+                }
+            }
+        }
+        offsets.sort(Comparator.comparingInt(o -> o[0] * o[0] + o[1] * o[1] + o[2] * o[2]));
+        return Collections.unmodifiableList(offsets);
     }
 
     public static OreSearcherSettings createDefault(EzMine plugin) {
@@ -72,28 +96,28 @@ public class OreSearcherSettings {
         boolean enabled = true;
         int range = 8;
         int maxResults = 6;
-        Particle particle;
-        try {
-            particle = Particle.valueOf("VILLAGER_HAPPY");
-        } catch (IllegalArgumentException e) {
-            particle = Particle.HEART; // fallback for older Bukkit versions
-        }
+        Particle particle = Particle.HAPPY_VILLAGER;
         int particleCount = 3;
-        double particleDistance = 1.5D;
+        double particleDistance = 2.2D;
         List<String> targetKeys = DEFAULT_TARGETS;
+        long cooldownMillis = 1000L;
 
         if (configuration != null) {
             ConfigurationSection section = configuration.getConfigurationSection("settings.actions.ore-searcher");
             if (section != null) {
                 enabled = section.getBoolean("enabled", enabled);
-                range = Math.max(1, section.getInt("range", range));
+                range = Math.max(1, Math.min(MAX_RANGE, section.getInt("range", range)));
+                cooldownMillis = Math.max(0L, section.getLong("cooldown-ms", cooldownMillis));
                 maxResults = Math.max(1, section.getInt("max-results", maxResults));
                 particleCount = Math.max(1, section.getInt("particle-count", particleCount));
                 particleDistance = Math.max(0.5D, section.getDouble("particle-distance", particleDistance));
                 String particleName = section.getString("particle");
                 if (particleName != null && !particleName.trim().isEmpty()) {
                     try {
-                        particle = Particle.valueOf(particleName.trim().toUpperCase(Locale.ROOT));
+                        String normalized = particleName.trim().toUpperCase(Locale.ROOT);
+                        // Name used by configs written before Minecraft 1.20.5.
+                        particle = Particle.valueOf(
+                            "VILLAGER_HAPPY".equals(normalized) ? "HAPPY_VILLAGER" : normalized);
                     } catch (IllegalArgumentException exception) {
                         plugin.getLogger().log(Level.WARNING, "Unknown particle for ore-searcher: {0}", particleName);
                     }
@@ -116,7 +140,8 @@ public class OreSearcherSettings {
             targets.add(material);
         }
 
-        return new OreSearcherSettings(enabled, range, maxResults, particle, particleCount, particleDistance, targets);
+        return new OreSearcherSettings(enabled, range, maxResults, particle, particleCount, particleDistance, targets,
+            cooldownMillis);
     }
 
     public boolean enabled() {
@@ -141,6 +166,15 @@ public class OreSearcherSettings {
 
     public double particleDistance() {
         return this.particleDistance;
+    }
+
+    public long cooldownMillis() {
+        return this.cooldownMillis;
+    }
+
+    /** Every offset within range, nearest first. */
+    public List<int[]> searchOffsets() {
+        return this.searchOffsets;
     }
 
     public boolean isTarget(Material material) {

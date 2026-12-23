@@ -26,7 +26,7 @@ No custom block mechanics required.
 - **Vein miner** - mine an entire connected ore vein in one swing. A BFS flood-fill finds
   all face-adjacent blocks of the same material up to a configurable `max-blocks` limit.
 - **Pickaxe shop** - let players purchase custom tools from a GUI shop backed by optional [Vault](https://www.spigotmc.org/resources/vault.34315/) economy.
-- **[EzSkills](https://modrinth.com/plugin/ezskills) integration** - gate ranks behind EzSkills mining levels and award EzSkills XP
+- **[EzSkills](https://modrinth.com/plugin/ez-skills) integration** - gate ranks behind EzSkills mining levels and award EzSkills XP
   per block broken, with optional per-world skill overrides.
 - **[mcMMO](https://www.spigotmc.org/resources/mcmmo.2445/) integration** - use mcMMO mining levels for rank gates and award mcMMO XP.
 - **[LuckPerms](https://modrinth.com/plugin/luckperms) integration** - resolve ranks by LuckPerms primary group for seamless sync
@@ -49,7 +49,7 @@ No custom block mechanics required.
 |-------------|---------|
 | Java | 25+ |
 | Spigot / Paper | 1.21+ |
-| [EzSkills](https://modrinth.com/plugin/ezskills) *(optional)* | 2.0+ |
+| [EzSkills](https://modrinth.com/plugin/ez-skills) *(optional)* | 2.0+ |
 | [mcMMO](https://www.spigotmc.org/resources/mcmmo.2445/) *(optional)* | any |
 | [Vault](https://www.spigotmc.org/resources/vault.34315/) *(optional, for shop)* | any |
 | [WorldGuard](https://modrinth.com/plugin/worldguard) *(optional)* | 7.x |

@@ -4,6 +4,56 @@ All notable changes to EzMine are documented here.
 
 ---
 
+## [2.0.2] - 2026-12-23
+
+### Added
+
+- **Minecraft 26.x support** - built and tested against Paper 26.4.1.
+- EzMine remembers which blocks players placed and gives no drop or XP bonus for them.
+- A better pickaxe shop: each tool lists its abilities and price, paid tools ask for confirmation
+  (`confirm-purchase`), your balance and a close button are shown, and empty slots are filled
+  (`filler`).
+
+### Changed
+
+- `plugin.yml` now declares `api-version: 1.21`.
+- Right-clicking a custom tool toggles all of its abilities. They start enabled when you hold the tool.
+- Every extra block broken by 3x3 or vein mining now fires a `BlockBreakEvent`, so protection and
+  logging plugins can see and cancel it.
+- Default `rank-order` is now `elite`, `vip`, `default`; ranks without requirements are the fallback.
+- The default Vein Pickaxe is a diamond pickaxe, because a golden pickaxe cannot harvest most ores.
+
+### Performance
+
+- Breaking a block without a drop bonus now leaves the drops to the server.
+- Vein and 3x3 drops are combined into full stacks at the mined block instead of one item entity per block.
+- The ore searcher stops at the nearest ores, never loads chunks, has a per-player `cooldown-ms`
+  (default 1000) and its `range` is capped at 16.
+- Placed blocks are stored as one bit per block, keeping chunk data small on large builds.
+- Less work per mined block: no reflection, block state snapshots or repeated region and rank lookups.
+
+### Fixed
+
+- Placing and mining the same block over and over duplicated it through drop multipliers.
+- Dragging items into the pickaxe shop could lose them.
+- Buying with a full inventory dropped the tool on the ground; the purchase is now refused.
+- VIP and Elite ranks were never applied with the default configuration.
+- Right-clicking in the air did nothing with a custom tool.
+- Swinging a custom tool re-enabled abilities that had been switched off.
+- Tool abilities could stay active after the tool left your hand.
+- 3x3 mining ran twice, and its outer blocks ignored auto-smelt, rank multipliers and WorldGuard rules.
+- Block entities such as chests and shulker boxes are no longer multiplied, and keep their contents.
+- Ore searcher hints were hidden inside stone and `particle-distance` was ignored.
+- The `VILLAGER_HAPPY` particle name no longer exists on current servers (still accepted in old configs).
+
+### Upgrading
+
+Existing config files are not overwritten. Put your best rank first in `settings.rank-order`, and
+change the `vein-pickaxe` material in `tools.yml` if you use the old default. Blocks placed before
+the update, or placed by commands and editing plugins such as WorldEdit, still count as natural.
+
+---
+
 ## [2.0.1] - 2026-06-04
 
 ### Fixed

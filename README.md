@@ -17,7 +17,7 @@ top of vanilla mining.
 
 - **Permission-driven ranks** - Define any number of mining ranks with drop multipliers,
   XP boosts, and auto-smelt toggles. Players automatically receive the first rank they
-  qualify for based on `settings.rank-order`.
+  qualify for in `settings.rank-order`, listed best first.
 - **Block overrides** - Fine-tune individual materials per rank without touching global
   defaults (e.g. triple drops on ancient debris only).
 - **World and region profiles** - Map different rank ladders to worlds or WorldGuard regions.
@@ -31,7 +31,7 @@ top of vanilla mining.
   (default 64). Compatible with area mining, auto-smelt, and all rank multipliers.
 - **Pickaxe shop** - Players browse and purchase custom tools through a GUI shop backed
   by [Vault](https://www.spigotmc.org/resources/vault.34315/) economy (optional).
-- **[EzSkills](https://modrinth.com/plugin/ezskills) and [mcMMO](https://www.spigotmc.org/resources/mcmmo.2445/)** - Gate ranks by external skill levels; award skill XP per block broken.
+- **[EzSkills](https://modrinth.com/plugin/ez-skills) and [mcMMO](https://www.spigotmc.org/resources/mcmmo.2445/)** - Gate ranks by external skill levels; award skill XP per block broken.
 - **[WorldGuard](https://modrinth.com/plugin/worldguard)** - Restrict perks to specific regions.
 - **[LuckPerms](https://modrinth.com/plugin/luckperms)** - Resolve ranks by primary group.
 
@@ -42,8 +42,8 @@ top of vanilla mining.
 | Requirement | Version |
 |-------------|---------|
 | Java | 25 or newer |
-| Spigot / Paper | 1.21 or newer |
-| [EzSkills](https://modrinth.com/plugin/ezskills) | 2.0+ *(optional)* |
+| Spigot / Paper | 1.21.x and 26.x |
+| [EzSkills](https://modrinth.com/plugin/ez-skills) | 2.0+ *(optional)* |
 | [mcMMO](https://www.spigotmc.org/resources/mcmmo.2445/) | any *(optional)* |
 | [Vault](https://www.spigotmc.org/resources/vault.34315/) | any *(optional)* |
 | [WorldGuard](https://modrinth.com/plugin/worldguard) | any *(optional)* |
@@ -69,8 +69,8 @@ top of vanilla mining.
 # settings.yml
 settings:
   rank-order:
-    - default
     - vip
+    - default
   tracked-blocks:
     - DIAMOND_ORE
     - DEEPSLATE_DIAMOND_ORE
@@ -103,29 +103,6 @@ ranks:
 | `/pickaxe` | `ezmine.pickaxe` | `true` |
 
 Rank permission nodes follow the pattern `ezmine.rank.<name>` (e.g. `ezmine.rank.elite`).
-
----
-
-## EzSkills API (developers)
-
-EzMine integrates with EzSkills via JitPack. Add the API to your project:
-
-```xml
-<repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
-</repositories>
-<dependencies>
-    <dependency>
-        <groupId>com.github.ez-plugins.EzSkills</groupId>
-        <artifactId>ezskills-api</artifactId>
-        <version>2.0.3</version>
-        <scope>provided</scope>
-    </dependency>
-</dependencies>
-```
 
 ---
 

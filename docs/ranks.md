@@ -26,7 +26,9 @@ Ranks are the core of EzMine's progression system. Each rank defines:
 - Optional **block-level overrides** for fine-grained control per material
 
 When a player breaks a tracked block, EzMine walks `settings.rank-order` from top to bottom
-and awards the first rank the player qualifies for.
+and awards the first rank the player qualifies for, so list the best rank first. A rank
+without any requirement (no permission, skill level or LuckPerms rule) is only used when
+no other rank matches. A player who matches no rank at all gets no bonuses.
 
 ---
 
@@ -85,8 +87,8 @@ different rank ladders. Map profiles to worlds and regions in `settings.yml`.
 profiles:
   default:
     rank-order:
-      - default
       - vip
+      - default
     ranks:
       default:
         permission: ""
@@ -129,6 +131,17 @@ profiles:
 
 ---
 
+## Player-placed blocks
+
+Blocks that players placed never get a `drop-multiplier` or `experience-multiplier` above `1.0`,
+so placing and mining the same block cannot duplicate it. Multipliers below `1.0` and auto-smelt
+still apply. The mark is saved with the chunk and follows pistons and falling blocks.
+
+Blocks placed before EzMine 2.0.2, or placed by commands and editing plugins such as WorldEdit,
+count as natural.
+
+---
+
 ## Block overrides
 
 Use `block-overrides` within any rank to override specific materials. Only the fields
@@ -156,11 +169,11 @@ and an increasing EzSkills mining level:
 ```yaml
 settings:
   rank-order:
-    - a
-    - b
-    - c
-    - d
     - z
+    - d
+    - c
+    - b
+    - a
 
 ranks:
   a:

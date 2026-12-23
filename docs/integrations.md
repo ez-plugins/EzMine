@@ -18,7 +18,7 @@ nav_order: 4
 
 ## EzSkills
 
-EzMine integrates with [EzSkills](https://modrinth.com/plugin/ezskills) to:
+EzMine integrates with [EzSkills](https://modrinth.com/plugin/ez-skills) to:
 
 - **Gate ranks** by a player's EzSkills mining skill level (`minimum-skill-level` in `ranks.yml`)
 - **Award EzSkills XP** every time a player breaks a tracked block

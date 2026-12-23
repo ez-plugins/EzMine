@@ -2,7 +2,7 @@ name: EzMine
 main: com.github.ezplugins.ezmine.EzMine
 version: ${project.version}
 author: Shadow48402
-api-version: '1.13'
+api-version: '1.21'
 description: Rank aware mining enhancements for EzMine.
 commands:
   ezmine:

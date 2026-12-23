@@ -16,6 +16,10 @@ custom-tools:
     title: "&8Pickaxe Shop"
     rows: 3
     currency-name: "coins"
+    # Ask before charging for a paid tool.
+    confirm-purchase: true
+    # Material for the empty slots; AIR leaves them empty.
+    filler: GRAY_STAINED_GLASS_PANE
     vault:
       enabled: false
   actions:
@@ -43,7 +47,7 @@ custom-tools:
       name: "&bQuarry Hammer"
       lore:
         - "&7Area mining tool for EzMine."
-        - "&7Right-click to activate its ability."
+        - "&7Right-click to toggle its ability."
       actions:
         - "@area-mining"
       shop:
@@ -55,7 +59,7 @@ custom-tools:
       name: "&6Smelter Pickaxe"
       lore:
         - "&7Auto-smelt mining tool."
-        - "&7Right-click to activate its ability."
+        - "&7Right-click to toggle its ability."
       actions:
         - "@smelting"
       shop:
@@ -67,15 +71,15 @@ custom-tools:
       name: "&aSeeker Pickaxe"
       lore:
         - "&7Highlights nearby ores."
-        - "&7Right-click to activate its ability."
+        - "&7Right-click to toggle its ability."
       actions:
         - "@ore-hunter"
       shop:
         visible: true
-        slot: 15
+        slot: 14
         cost: 0
     vein-pickaxe:
-      material: GOLDEN_PICKAXE
+      material: DIAMOND_PICKAXE
       name: "&eVein Pickaxe"
       lore:
         - "&7Mines entire connected ore veins at once."
@@ -91,10 +95,10 @@ custom-tools:
       name: "&dPrison Master"
       lore:
         - "&7All EzMine actions in one tool."
-        - "&7Right-click to activate its abilities."
+        - "&7Right-click to toggle its abilities."
       actions:
         - "@prison-master"
       shop:
         visible: true
-        slot: 22
+        slot: 15
         cost: 0

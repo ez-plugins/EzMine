@@ -41,13 +41,13 @@ public class LuckyPermsIntegration {
         try {
             this.api = LuckPermsProvider.get();
         } catch (IllegalStateException ex) {
-            this.plugin.getLogger().warning("LuckyPerms integration enabled but LuckyPerms is missing.");
+            this.plugin.getLogger().warning("LuckPerms integration enabled but LuckPerms is missing.");
             return;
         }
 
         this.pluginPresent = true;
         this.enabled = true;
-        this.plugin.getLogger().info("LuckyPerms integration enabled.");
+        this.plugin.getLogger().info("LuckPerms integration enabled.");
     }
 
     public boolean isEnabled() {

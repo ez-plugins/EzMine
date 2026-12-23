@@ -55,9 +55,9 @@ is used. Place more restrictive ranks above less restrictive ones.
 ```yaml
 settings:
   rank-order:
-    - default
-    - vip
     - elite
+    - vip
+    - default
 ```
 
 {: .important }
@@ -135,11 +135,12 @@ settings:
   actions:
     ore-searcher:
       enabled: true
-      range: 8              # Search radius in blocks
+      range: 8              # Search radius in blocks (at most 16)
+      cooldown-ms: 1000     # Minimum time between two searches by one player
       max-results: 6        # Maximum ore hints shown at once
-      particle: VILLAGER_HAPPY
+      particle: HAPPY_VILLAGER
       particle-count: 3
-      particle-distance: 1.5  # Distance from the player's eyes
+      particle-distance: 2.2  # Distance from the player's eyes
       targets:              # Materials that trigger the hint
         - DIAMOND_ORE
         - DEEPSLATE_DIAMOND_ORE

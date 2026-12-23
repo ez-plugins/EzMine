@@ -122,6 +122,10 @@ public class WorldSettings {
         return this.defaultEnabled;
     }
 
+    public boolean hasRegionProfiles() {
+        return !this.regionProfiles.isEmpty();
+    }
+
     public String resolveProfile(String worldName, Collection<String> regionNames) {
         if (regionNames != null && !regionNames.isEmpty()) {
             String profile = this.resolveRegionProfile(worldName, regionNames);

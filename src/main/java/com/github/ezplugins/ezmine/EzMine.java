@@ -11,8 +11,10 @@ import com.github.ezplugins.ezmine.integration.VaultIntegration;
 import com.github.ezplugins.ezmine.integration.WorldGuardIntegration;
 import com.github.ezplugins.ezmine.listener.CustomToolListener;
 import com.github.ezplugins.ezmine.listener.CustomToolShopListener;
+import com.github.ezplugins.ezmine.listener.PlacedBlockTracker;
 import com.github.ezplugins.ezmine.listener.RankedMiningListener;
 import com.github.ezplugins.ezmine.shop.CustomToolShop;
+import com.github.ezplugins.ezmine.shop.CustomToolShopHolder;
 import com.github.ezplugins.ezmine.tool.CustomToolManager;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -93,15 +95,17 @@ public final class EzMine extends JavaPlugin {
                     this.customToolManager),
                 this);
             this.getServer().getPluginManager().registerEvents(
-                new CustomToolShopListener(this, this.vaultIntegration), this);
+                new CustomToolShopListener(this.customToolShop), this);
         } else {
             this.getLogger().info("Custom tools are disabled.");
         }
+        PlacedBlockTracker placedBlocks = new PlacedBlockTracker(this);
+        this.getServer().getPluginManager().registerEvents(placedBlocks, this);
         this.getServer().getPluginManager().registerEvents(
             new RankedMiningListener(
                 this.mineConfiguration, this.ezSkillsIntegration,
                 this.mcMMOIntegration, this.worldGuardIntegration,
-                this.luckyPermsIntegration, this.customToolManager),
+                this.luckyPermsIntegration, this.customToolManager, placedBlocks),
             this);
 
         this.getLogger().info("EzMine enabled. Active ranks: "
@@ -111,6 +115,12 @@ public final class EzMine extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        // Without listeners an open shop would let its icons be taken.
+        for (var player : this.getServer().getOnlinePlayers()) {
+            if (player.getOpenInventory().getTopInventory().getHolder() instanceof CustomToolShopHolder) {
+                player.closeInventory();
+            }
+        }
         this.getLogger().info("EzMine disabled.");
     }
 

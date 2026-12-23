@@ -44,6 +44,8 @@ custom-tools:
     title: "&8Pickaxe Shop"
     rows: 3
     currency-name: "coins"
+    confirm-purchase: true   # Ask before charging for a paid tool
+    filler: GRAY_STAINED_GLASS_PANE   # Material for empty slots; AIR leaves them empty
     vault:
       enabled: false     # Set true to charge players via Vault economy
 
@@ -73,7 +75,7 @@ custom-tools:
       name: "&bQuarry Hammer"
       lore:
         - "&7Area mining tool."
-        - "&7Right-click to activate."
+        - "&7Right-click to toggle."
       actions:
         - "@area-mining"
       shop:
@@ -94,7 +96,7 @@ custom-tools:
         cost: 500
 
     vein-pickaxe:
-      material: GOLDEN_PICKAXE
+      material: DIAMOND_PICKAXE
       name: "&aVein Pickaxe"
       lore:
         - "&7Mines the entire ore vein in one swing."

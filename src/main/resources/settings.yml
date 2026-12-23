@@ -10,11 +10,12 @@ settings:
     #   DIAMOND_PICKAXE: 1234567
     #   IRON_ORE: "custom/iron_ore_texture"
     item-textures: {}
-  # Define the order in which ranks should be evaluated. The first matching rank will be used.
+  # Ranks are checked from top to bottom and the first one a player qualifies for is used,
+  # so list the best rank first. Ranks without any requirement are the fallback.
   rank-order:
-    - default
-    - vip
     - elite
+    - vip
+    - default
   # Enable or disable EzMine per world.
   worlds:
     # Default behavior when a world is not listed in enabled/disabled.
@@ -62,14 +63,16 @@ settings:
       enabled: true
       # Search radius (blocks) when mining.
       range: 8
+      # Minimum time between two searches by the same player, in milliseconds.
+      cooldown-ms: 1000
       # Maximum ore hints per break.
       max-results: 6
       # Particle name used for hints.
-      particle: VILLAGER_HAPPY
+      particle: HAPPY_VILLAGER
       # Particle count per hint.
       particle-count: 3
       # Distance from the player's eyes to render the hint.
-      particle-distance: 1.5
+      particle-distance: 2.2
       # Which materials trigger the hint search.
       targets:
         - COAL_ORE
