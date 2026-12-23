@@ -32,7 +32,7 @@ Every block you mine shows short hints pointing at ores nearby.
 
 ## Pickaxe shop
 
-Players open `/pickaxe` and claim tools for free or for money through Vault.
+Players open `/pickaxe` to see what every tool does and claim it for free or buy it through Vault. Paid tools ask for confirmation, and prices a player cannot afford show in red.
 
 ![Pickaxe shop](https://raw.githubusercontent.com/ez-plugins/EzMine/main/docs/topics/media/pickaxe-shop.gif)
 

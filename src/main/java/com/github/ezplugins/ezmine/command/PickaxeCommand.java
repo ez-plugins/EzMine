@@ -8,7 +8,6 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.Inventory;
 
 public class PickaxeCommand implements CommandExecutor {
 
@@ -39,13 +38,9 @@ public class PickaxeCommand implements CommandExecutor {
             return true;
         }
 
-        Inventory inventory = this.shop.createInventory(configuration);
-        if (inventory == null) {
+        if (!this.shop.open((Player) sender)) {
             sender.sendMessage(ChatColor.RED + "There are no tools available in the shop right now.");
-            return true;
         }
-
-        ((Player) sender).openInventory(inventory);
         return true;
     }
 }

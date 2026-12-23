@@ -16,6 +16,10 @@ custom-tools:
     title: "&8Pickaxe Shop"
     rows: 3
     currency-name: "coins"
+    # Ask before charging for a paid tool.
+    confirm-purchase: true
+    # Material for the empty slots; AIR leaves them empty.
+    filler: GRAY_STAINED_GLASS_PANE
     vault:
       enabled: false
   actions:
@@ -72,7 +76,7 @@ custom-tools:
         - "@ore-hunter"
       shop:
         visible: true
-        slot: 15
+        slot: 14
         cost: 0
     vein-pickaxe:
       material: DIAMOND_PICKAXE
@@ -96,5 +100,5 @@ custom-tools:
         - "@prison-master"
       shop:
         visible: true
-        slot: 22
+        slot: 15
         cost: 0

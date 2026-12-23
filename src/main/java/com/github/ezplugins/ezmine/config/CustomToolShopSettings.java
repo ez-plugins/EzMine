@@ -1,6 +1,7 @@
 package com.github.ezplugins.ezmine.config;
 
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 
 public class CustomToolShopSettings {
@@ -10,22 +11,29 @@ public class CustomToolShopSettings {
     private final int rows;
     private final boolean vaultEnabled;
     private final String currencyName;
+    private final boolean confirmPurchase;
+    private final Material filler;
 
-    public CustomToolShopSettings(boolean enabled, String title, int rows, boolean vaultEnabled, String currencyName) {
+    public CustomToolShopSettings(boolean enabled, String title, int rows, boolean vaultEnabled, String currencyName,
+                                  boolean confirmPurchase, Material filler) {
         this.enabled = enabled;
         this.title = title;
         this.rows = rows;
         this.vaultEnabled = vaultEnabled;
         this.currencyName = currencyName;
+        this.confirmPurchase = confirmPurchase;
+        this.filler = filler;
     }
 
     public static CustomToolShopSettings disabled() {
-        return new CustomToolShopSettings(false, ChatColor.DARK_GRAY + "Pickaxe Shop", 3, false, "coins");
+        return new CustomToolShopSettings(false, ChatColor.DARK_GRAY + "Pickaxe Shop", 3, false, "coins",
+                true, Material.GRAY_STAINED_GLASS_PANE);
     }
 
     public static CustomToolShopSettings from(ConfigurationSection section) {
         if (section == null) {
-            return new CustomToolShopSettings(true, ChatColor.DARK_GRAY + "Pickaxe Shop", 3, false, "coins");
+            return new CustomToolShopSettings(true, ChatColor.DARK_GRAY + "Pickaxe Shop", 3, false, "coins",
+                true, Material.GRAY_STAINED_GLASS_PANE);
         }
 
         boolean enabled = section.getBoolean("enabled", true);
@@ -46,7 +54,11 @@ public class CustomToolShopSettings {
             currencyName = "coins";
         }
 
-        return new CustomToolShopSettings(enabled, title, rows, vaultEnabled, currencyName);
+        boolean confirmPurchase = section.getBoolean("confirm-purchase", true);
+        Material filler = Material.matchMaterial(section.getString("filler", "GRAY_STAINED_GLASS_PANE"));
+
+        return new CustomToolShopSettings(enabled, title, rows, vaultEnabled, currencyName,
+            confirmPurchase, filler);
     }
 
     public boolean isEnabled() {
@@ -63,6 +75,15 @@ public class CustomToolShopSettings {
 
     public boolean isVaultEnabled() {
         return this.vaultEnabled;
+    }
+
+    public boolean isConfirmPurchase() {
+        return this.confirmPurchase;
+    }
+
+    /** Fills the empty slots; null or air leaves them empty. */
+    public Material getFiller() {
+        return this.filler;
     }
 
     public String getCurrencyName() {

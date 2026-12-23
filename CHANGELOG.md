@@ -10,6 +10,9 @@ All notable changes to EzMine are documented here.
 
 - **Minecraft 26.x support** - built and tested against Paper 26.4.1.
 - EzMine remembers which blocks players placed and gives no drop or XP bonus for them.
+- A better pickaxe shop: each tool lists its abilities and price, paid tools ask for confirmation
+  (`confirm-purchase`), your balance and a close button are shown, and empty slots are filled
+  (`filler`).
 
 ### Changed
 
@@ -32,6 +35,8 @@ All notable changes to EzMine are documented here.
 ### Fixed
 
 - Placing and mining the same block over and over duplicated it through drop multipliers.
+- Dragging items into the pickaxe shop could lose them.
+- Buying with a full inventory dropped the tool on the ground; the purchase is now refused.
 - VIP and Elite ranks were never applied with the default configuration.
 - Right-clicking in the air did nothing with a custom tool.
 - Swinging a custom tool re-enabled abilities that had been switched off.

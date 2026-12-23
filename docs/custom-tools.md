@@ -44,6 +44,8 @@ custom-tools:
     title: "&8Pickaxe Shop"
     rows: 3
     currency-name: "coins"
+    confirm-purchase: true   # Ask before charging for a paid tool
+    filler: GRAY_STAINED_GLASS_PANE   # Material for empty slots; AIR leaves them empty
     vault:
       enabled: false     # Set true to charge players via Vault economy
 
